@@ -1,0 +1,147 @@
+/* Kiefer Land Design System — tokens. Generated from src/tokens.json by scripts/build.mjs; edit there, not here.
+   Load Geist Mono and Geist first, from Google Fonts:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;600&display=swap">
+   or self-host them and point --kl-font-mono and --kl-font-sans at your family names after this file.
+   Dark is the default. Light applies with <html data-theme="light">, or automatically when the
+   OS prefers light and no data-theme is set. Force dark with data-theme="dark". */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --kl-background: #000000;
+  --kl-surface: #0a0a0a;
+  --kl-surface-raised: #141414;
+  --kl-border: #262626;
+  --kl-border-strong: #666666;
+  --kl-foreground: #ededed;
+  --kl-foreground-muted: #a1a1a1;
+  --kl-foreground-subtle: #8a8a8a;
+  --kl-accent: #34e37c;
+  --kl-on-accent: #000000;
+  --kl-accent-muted: #0c2a18;
+  --kl-danger: #ff5c5c;
+  --kl-warning: #f5a524;
+  --kl-info: #6cb2ff;
+}
+/* Light theme: set <html data-theme="light">. */
+[data-theme="light"] {
+  color-scheme: light;
+  --kl-background: #ffffff;
+  --kl-surface: #fafafa;
+  --kl-surface-raised: #f2f2f2;
+  --kl-border: #e5e5e5;
+  --kl-border-strong: #858585;
+  --kl-foreground: #0a0a0a;
+  --kl-foreground-muted: #5c5c5c;
+  --kl-foreground-subtle: #6b6b6b;
+  --kl-accent: #08703a;
+  --kl-on-accent: #ffffff;
+  --kl-accent-muted: #e3f6ea;
+  --kl-danger: #c41c1c;
+  --kl-warning: #8a5a00;
+  --kl-info: #0b5cc4;
+}
+/* HN Japan theme: set <html data-theme="hn">. */
+[data-theme="hn"] {
+  color-scheme: dark;
+  --kl-accent: #ff6600;
+  --kl-accent-muted: #2b1400;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --kl-background: #ffffff;
+    --kl-surface: #fafafa;
+    --kl-surface-raised: #f2f2f2;
+    --kl-border: #e5e5e5;
+    --kl-border-strong: #858585;
+    --kl-foreground: #0a0a0a;
+    --kl-foreground-muted: #5c5c5c;
+    --kl-foreground-subtle: #6b6b6b;
+    --kl-accent: #08703a;
+    --kl-on-accent: #ffffff;
+    --kl-accent-muted: #e3f6ea;
+    --kl-danger: #c41c1c;
+    --kl-warning: #8a5a00;
+    --kl-info: #0b5cc4;
+  }
+}
+:root {
+  --kl-font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --kl-font-sans: Geist, "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --kl-space-1: 4px;
+  --kl-space-2: 8px;
+  --kl-space-3: 12px;
+  --kl-space-4: 16px;
+  --kl-space-6: 24px;
+  --kl-space-8: 32px;
+  --kl-space-12: 48px;
+  --kl-space-16: 64px;
+  --kl-space-24: 96px;
+  --kl-radius-none: 0px;
+  --kl-radius-sm: 2px;
+  --kl-radius-md: 4px;
+  --kl-radius-full: 9999px;
+}
+
+/* Type styles */
+.kl-display {
+  font-family: var(--kl-font-mono);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.kl-h1 {
+  font-family: var(--kl-font-mono);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.kl-h2 {
+  font-family: var(--kl-font-mono);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.kl-h3 {
+  font-family: var(--kl-font-mono);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.kl-ui {
+  font-family: var(--kl-font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.kl-label {
+  font-family: var(--kl-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kl-code {
+  font-family: var(--kl-font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.kl-prose {
+  font-family: var(--kl-font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.kl-prose-sm {
+  font-family: var(--kl-font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}

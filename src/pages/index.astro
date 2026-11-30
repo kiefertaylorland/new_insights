@@ -1,0 +1,137 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/site.css";
+import data from "../data/stories.json";
+import { CATEGORIES } from "../data/sources.mjs";
+
+const base = import.meta.env.BASE_URL;
+const { stories, report, generatedAt } = data;
+const labelOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
+const sourcesOk = report.filter((r) => r.status === "OK").length;
+const updated = `${generatedAt.slice(0, 10)} ${generatedAt.slice(11, 16)} UTC`;
+const pad = (n: number) => String(n).padStart(2, "0");
+const title = "New Insights";
+const description = "Live stories on cybersecurity, artificial intelligence and technology.";
+---
+
+<!doctype html>
+<html lang="en" data-theme="hn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class="kl">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header>
+        <nav class="kl-nav" aria-label="Categories">
+          <a class="kl-nav__home" href={base}><span aria-hidden="true">~/</span>new-insights</a>
+          <ul class="kl-nav__links">
+            {
+              CATEGORIES.map((c) => (
+                <li>
+                  <a href={`#${c.id}`} data-filter={c.id} title={c.name}>
+                    {c.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        <h1 class="visually-hidden">{title}: newest stories</h1>
+        <ol class="kl-rows" id="stories">
+          {
+            stories.map((s, i) => (
+              <li class="kl-row" data-cat={s.category}>
+                <span class="kl-row__index">{pad(i + 1)}</span>
+                <div class="story">
+                  <a class="kl-row__title" href={s.url} rel="noopener noreferrer">
+                    {s.title}
+                  </a>{" "}
+                  <span class="story__site">({s.site})</span>
+                  <p class="story__sub">
+                    {s.source} | {labelOf[s.category]}
+                  </p>
+                </div>
+                <time class="kl-row__meta" datetime={s.date} title={s.date}>
+                  {s.date.slice(0, 10)}
+                </time>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="empty" id="empty" hidden>No stories in this category right now.</p>
+        <p class="more" id="more" hidden>
+          <button class="kl-btn" type="button">more</button>
+        </p>
+      </main>
+
+      <footer class="footer">
+        <p>
+          updated <time datetime={generatedAt}>{updated}</time> | {stories.length} stories | {sourcesOk} of {report.length} sources
+          answered
+        </p>
+        <p>Newest first. Headlines link to their publishers.</p>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const PAGE = 30;
+        const rows = [...document.querySelectorAll("#stories > .kl-row")];
+        const links = [...document.querySelectorAll("[data-filter]")];
+        const more = document.getElementById("more");
+        const empty = document.getElementById("empty");
+        const known = new Set(links.map((a) => a.dataset.filter));
+        let limit = PAGE;
+
+        const age = (iso) => {
+          const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+          if (mins < 60) return `${mins}m ago`;
+          if (mins < 1440) return `${Math.round(mins / 60)}h ago`;
+          const days = Math.round(mins / 1440);
+          return days <= 30 ? `${days}d ago` : iso.slice(0, 10);
+        };
+
+        const render = () => {
+          const hash = location.hash.slice(1);
+          const filter = known.has(hash) ? hash : "";
+          let shown = 0;
+          for (const row of rows) {
+            const match = !filter || row.dataset.cat === filter;
+            if (match) shown += 1;
+            row.hidden = !match || shown > limit;
+            if (match) row.querySelector(".kl-row__index").textContent = String(shown).padStart(2, "0");
+          }
+          for (const a of links) {
+            if (a.dataset.filter === filter) a.setAttribute("aria-current", "page");
+            else a.removeAttribute("aria-current");
+          }
+          more.hidden = shown <= limit;
+          empty.hidden = shown > 0;
+        };
+
+        for (const t of document.querySelectorAll("#stories time")) t.textContent = age(t.dateTime);
+        more.querySelector("button").addEventListener("click", () => {
+          limit += PAGE;
+          render();
+        });
+        addEventListener("hashchange", () => {
+          limit = PAGE;
+          render();
+          scrollTo(0, 0);
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>

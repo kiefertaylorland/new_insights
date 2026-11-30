@@ -1,0 +1,105 @@
+/* New Insights page styles. Tokens and components come from the design system; edit those there. */
+@import "./tokens.css";
+@import "./components.css";
+
+:root {
+  --kl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --kl-font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background: var(--kl-background);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+[hidden] {
+  display: none !important;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--kl-space-6);
+}
+@media (min-width: 768px) {
+  .page {
+    padding: 0 var(--kl-space-12);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--kl-space-2);
+  top: -100px;
+  padding: var(--kl-space-2) var(--kl-space-4);
+  color: var(--kl-on-accent);
+  background: var(--kl-accent);
+}
+.skip-link:focus {
+  top: var(--kl-space-2);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Nav and rows share one left edge. */
+.kl-nav {
+  padding-inline: var(--kl-space-2);
+}
+.kl-rows {
+  border-top: 0;
+}
+/* Denser than the system default, closer to a Hacker News list; still above the 44px touch target. */
+.kl-row {
+  padding-block: var(--kl-space-3);
+}
+
+.story {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kl-row__title:visited {
+  color: var(--kl-foreground-muted);
+}
+.kl-row__title:hover {
+  color: var(--kl-accent);
+}
+.story__site {
+  color: var(--kl-foreground-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.story__sub {
+  margin: var(--kl-space-1) 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--kl-foreground-muted);
+}
+
+.more {
+  margin: 0;
+  padding: var(--kl-space-6) var(--kl-space-2);
+}
+.empty {
+  margin: 0;
+  padding: var(--kl-space-8) var(--kl-space-2);
+  color: var(--kl-foreground-muted);
+  border-bottom: 1px solid var(--kl-border);
+}
+
+.footer {
+  padding: var(--kl-space-8) var(--kl-space-2) var(--kl-space-16);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--kl-foreground-muted);
+}
+.footer p {
+  margin: 0 0 var(--kl-space-2);
+}

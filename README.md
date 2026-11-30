@@ -1,0 +1,57 @@
+# New Insights
+
+One page of live headlines on cybersecurity, artificial intelligence and technology. It works like the Hacker News front page: a numbered list of linked stories, newest first, 30 at a time.
+
+Built with Astro and the [Kiefer Land design system](https://github.com/kiefertaylorland/design-system) in its `hn` theme.
+
+## Run it
+
+```sh
+npm install
+npm run dev      # fetch the feeds, then serve on http://localhost:4321
+npm test         # unit tests for parsing, link safety, de-duplication, categories
+npm run build    # fetch the feeds, then build dist/
+```
+
+Needs Node 24.
+
+## How it works
+
+1. `scripts/fetch-stories.mjs` reads every feed in `src/data/sources.mjs` and writes `src/data/stories.json` (not committed).
+2. `src/lib/feeds.mjs` cleans each story: plain-text title, `http(s)` links only, tracking parameters removed, duplicates dropped.
+3. `src/pages/index.astro` renders the list. A small inline script adds the category filter, the `more` button and "4h ago" times. Without JavaScript the page shows every story with ISO dates.
+4. `.github/workflows/deploy.yml` rebuilds and deploys to GitHub Pages every 30 minutes.
+
+Rules: newest first, stories up to 30 days old, at most 25 per source and 300 in total.
+
+A feed that fails is skipped and listed as `ERR` in the fetch log. If fewer than 5 feeds answer, the fetch fails and the last good deploy stays live.
+
+## Categories
+
+Three categories: `cyber`, `ai` and `tech`. Each source has a default. One keyword rule overrides it: AI terms in the headline or the feed's own tags (AI, LLM, OpenAI, prompt injection, and so on) make the story `ai`.
+
+## Sources
+
+Edit `src/data/sources.mjs` to add, remove or reorder feeds. Where two feeds carry the same story, the one listed first wins.
+
+Left out because they have no usable feed (checked 2026-11-29):
+
+| Source | Why |
+| --- | --- |
+| Reuters (AI, cybersecurity, disrupted) | No public feed; pages return 401 to automated clients |
+| Forbes AI cybersecurity topic | No feed for topic pages (404) |
+| SC World application security | Feed returns 403 to automated clients |
+| OWASP | No site feed (404) |
+| Veracode blog | Feed exists but carries no posts |
+
+Configured but currently failing: the SecurityWeek AI category feed (403; the main SecurityWeek feed works and its AI stories are tagged by keyword) and both Reddit feeds (429 or 404 for clients without an account).
+
+Dark Reading has one site-wide feed; only stories under `/application-security/` are kept.
+
+## Design system
+
+`src/styles/tokens.css` and `src/styles/components.css` are copies of the design system's `dist/` files. Don't edit them here; change the system and copy the new files in. Page-specific styles are in `src/styles/site.css`.
+
+## Deploy
+
+Push to a GitHub repo, then set Settings > Pages > Source to "GitHub Actions". The workflow works out the base path itself. GitHub pauses scheduled workflows after 60 days without a commit.

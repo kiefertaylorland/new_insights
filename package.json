@@ -1,0 +1,23 @@
+{
+  "name": "new-insights",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-stories.mjs",
+    "dev": "npm run fetch && astro dev",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run fetch && astro build",
+    "build:only": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "astro": "^7.4.13",
+    "fast-xml-parser": "^5.12.1"
+  }
+}
