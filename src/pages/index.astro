@@ -31,7 +31,22 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       <header>
         <nav class="kl-nav" aria-label="Categories">
           <a class="kl-nav__home" href={base}><span aria-hidden="true">~/</span>new-insights</a>
-          {/* Filtering needs the script below, so the links stay hidden until it runs. */}
+          {/* Search and filtering need the script below, so both stay hidden until it runs. */}
+          <form class="search" id="search" role="search" hidden>
+            <label class="visually-hidden" for="q">Search stories</label>
+            <div class="kl-control">
+              <span class="kl-control__prompt" aria-hidden="true">/</span>
+              <input
+                class="kl-input"
+                id="q"
+                type="search"
+                placeholder="search"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </div>
+          </form>
           <ul class="kl-nav__links" id="filters" hidden>
             {
               CATEGORIES.map((c) => (
@@ -69,6 +84,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
             ))
           }
         </ol>
+        <p class="visually-hidden" id="status" role="status"></p>
         <p class="empty" id="empty" hidden>No stories in this category right now.</p>
         <p class="more" id="more" hidden>
           <button class="kl-btn" type="button">more</button>
@@ -88,6 +104,19 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         const more = document.getElementById("more");
         const empty = document.getElementById("empty");
         const known = new Set(links.map((a) => a.dataset.filter));
+        const search = document.getElementById("search");
+        const input = document.getElementById("q");
+        const status = document.getElementById("status");
+        // Searchable text per story: headline, site, source and category.
+        const text = new Map(
+          rows.map((row) => [
+            row,
+            [".kl-row__title", ".story__site", ".story__sub"]
+              .map((sel) => row.querySelector(sel).textContent)
+              .join(" ")
+              .toLowerCase(),
+          ]),
+        );
         let limit = PAGE;
 
         const age = (iso) => {
@@ -101,9 +130,12 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         const render = () => {
           const hash = location.hash.slice(1);
           const filter = known.has(hash) ? hash : "";
+          // Every word typed must appear somewhere in the story.
+          const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
           let shown = 0;
           for (const row of rows) {
-            const match = !filter || row.dataset.cat === filter;
+            const match =
+              (!filter || row.dataset.cat === filter) && terms.every((term) => text.get(row).includes(term));
             if (match) shown += 1;
             row.hidden = !match || shown > limit;
             if (match) row.querySelector(".kl-row__index").textContent = String(shown).padStart(2, "0");
@@ -114,6 +146,8 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           }
           more.hidden = shown <= limit;
           empty.hidden = shown > 0;
+          empty.textContent = terms.length ? "No stories match your search." : "No stories in this category right now.";
+          status.textContent = terms.length ? `${shown} ${shown === 1 ? "story matches" : "stories match"}` : "";
         };
 
         for (const t of document.querySelectorAll("#stories time")) t.textContent = age(t.dateTime);
@@ -129,6 +163,19 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           render();
           scrollTo(0, 0);
         });
+        input.addEventListener("input", () => {
+          limit = PAGE;
+          render();
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape" || !input.value) return;
+          input.value = "";
+          limit = PAGE;
+          render();
+        });
+        // Results update as you type; Enter must not reload the page.
+        search.addEventListener("submit", (event) => event.preventDefault());
+        search.hidden = false;
         document.getElementById("filters").hidden = false;
         render();
       })();

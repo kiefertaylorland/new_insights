@@ -56,6 +56,37 @@ body {
 .kl-rows {
   border-top: 0;
 }
+
+/* Search sits between the home link and the category links; on a phone it takes its own row. */
+.search {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+@media (max-width: 599px) {
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+    order: 1;
+    margin-bottom: var(--kl-space-2);
+  }
+}
+/* The browser's own clear button does not match the theme; Escape clears the box. */
+.search .kl-input::-webkit-search-cancel-button {
+  display: none;
+}
+.search .kl-input {
+  appearance: none;
+}
+/* The control draws the focus ring, so the input does not need a second one. */
+.search .kl-input:focus-visible {
+  outline: 0;
+}
+/* 16px stops iOS Safari zooming the page when the box is focused. */
+@media (max-width: 599px) {
+  .search .kl-input {
+    font-size: 16px;
+  }
+}
 /* Denser than the system default, closer to a Hacker News list; still above the 44px touch target. */
 .kl-row {
   padding-block: var(--kl-space-3);
