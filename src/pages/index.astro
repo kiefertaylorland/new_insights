@@ -6,9 +6,8 @@ import data from "../data/stories.json";
 import { CATEGORIES } from "../data/sources.mjs";
 
 const base = import.meta.env.BASE_URL;
-const { stories, report, generatedAt } = data;
+const { stories, generatedAt } = data;
 const labelOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
-const sourcesOk = report.filter((r) => r.status === "OK").length;
 const updated = `${generatedAt.slice(0, 10)} ${generatedAt.slice(11, 16)} UTC`;
 const pad = (n: number) => String(n).padStart(2, "0");
 const title = "New Insights";
@@ -76,11 +75,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       </main>
 
       <footer class="footer">
-        <p>
-          updated <time datetime={generatedAt}>{updated}</time> | {stories.length} stories | {sourcesOk} of {report.length} sources
-          answered
-        </p>
-        <p>Newest first. Headlines link to their publishers.</p>
+        <p>updated <time datetime={generatedAt}>{updated}</time></p>
       </footer>
     </div>
 
