@@ -31,7 +31,8 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       <header>
         <nav class="kl-nav" aria-label="Categories">
           <a class="kl-nav__home" href={base}><span aria-hidden="true">~/</span>new-insights</a>
-          <ul class="kl-nav__links">
+          {/* Filtering needs the script below, so the links stay hidden until it runs. */}
+          <ul class="kl-nav__links" id="filters" hidden>
             {
               CATEGORIES.map((c) => (
                 <li>
@@ -125,6 +126,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           render();
           scrollTo(0, 0);
         });
+        document.getElementById("filters").hidden = false;
         render();
       })();
     </script>
