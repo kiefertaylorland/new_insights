@@ -8,7 +8,7 @@ import { SOURCES } from "../src/data/sources.mjs";
 import { buildStories, parseFeed } from "../src/lib/feeds.mjs";
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../src/data/stories.json");
-const USER_AGENT = "Mozilla/5.0 (compatible; feed-reader/1.0)";
+const USER_AGENT = "feed-reader/1.0";
 const TIMEOUT_MS = 20_000;
 const MAX_BYTES = 8 * 1024 * 1024;
 const MIN_SOURCES_OK = 5;

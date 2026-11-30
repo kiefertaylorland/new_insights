@@ -34,7 +34,7 @@ Three categories: `cyber`, `ai` and `tech`. Each source has a default. One keywo
 
 Edit `src/data/sources.mjs` to add, remove or reorder feeds. Where two feeds carry the same story, the one listed first wins.
 
-Left out because they have no usable feed (checked 2026-11-29):
+Requested sources that are not included because they have no usable feed (checked 2026-11-29):
 
 | Source | Why |
 | --- | --- |
@@ -43,8 +43,10 @@ Left out because they have no usable feed (checked 2026-11-29):
 | SC World application security | Feed returns 403 to automated clients |
 | OWASP | No site feed (404) |
 | Veracode blog | Feed exists but carries no posts |
+| Reddit r/netsec and r/cybersecurity | Feeds return 429 or 404 to clients without an account |
+| SecurityWeek AI category feed | Returns 403; the main SecurityWeek feed is used and its AI stories are tagged by keyword |
 
-Configured but currently failing: the SecurityWeek AI category feed (403; the main SecurityWeek feed works and its AI stories are tagged by keyword) and both Reddit feeds (429 or 404 for clients without an account).
+Hacker News is the front-page feed. Its stories link to the original article, so the site in brackets is the publisher.
 
 Dark Reading has one site-wide feed; only stories under `/application-security/` are kept.
 
