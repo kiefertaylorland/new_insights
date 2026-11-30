@@ -22,11 +22,6 @@ export const SOURCES = [
     category: "ai",
     urls: ["https://thehackernews.com/feeds/posts/default/-/artificial%20intelligence?alt=rss"],
   },
-  {
-    name: "SecurityWeek (AI)",
-    category: "ai",
-    urls: ["https://www.securityweek.com/category/artificial-intelligence/feed/"],
-  },
   { name: "TLDR AI", category: "ai", urls: ["https://tldr.tech/api/rss/ai"] },
 
   // Cybersecurity
@@ -53,8 +48,6 @@ export const SOURCES = [
   { name: "Risky Business", category: "cyber", urls: ["https://risky.biz/feeds/risky-business/"] },
   { name: "Risky Bulletin", category: "cyber", urls: ["https://news.risky.biz/rss/"] },
   { name: "Darknet Diaries", category: "cyber", urls: ["https://podcast.darknetdiaries.com/"] },
-  { name: "r/netsec", category: "cyber", urls: ["https://www.reddit.com/r/netsec/.rss"] },
-  { name: "r/cybersecurity", category: "cyber", urls: ["https://www.reddit.com/r/cybersecurity/.rss"] },
 
   // Technology
   {
@@ -68,14 +61,6 @@ export const SOURCES = [
     urls: ["https://rss.beehiiv.com/feeds/gQxaV1KHkQ.xml"],
   },
   { name: "Daniel Miessler", category: "tech", urls: ["https://danielmiessler.com/feed.rss"] },
-];
-
-// Requested sources with no usable feed. Left out on purpose; see README.
-export const SKIPPED = [
-  { name: "Reuters (AI, cybersecurity, disrupted)", reason: "no public feed; pages return 401 to automated clients" },
-  { name: "Forbes AI cybersecurity topic", reason: "no feed for topic pages (404)" },
-  { name: "SC World application security", reason: "feed returns 403 to automated clients" },
-  { name: "OWASP", reason: "no site feed (404)" },
-  { name: "Veracode blog", reason: "feed exists but is empty (comments feed only)" },
-  { name: "tldr.tech archive pages", reason: "covered by the TLDR InfoSec and TLDR AI feeds" },
+  // Listed last so a publisher's own feed wins when Hacker News links to the same story.
+  { name: "Hacker News", category: "tech", urls: ["https://news.ycombinator.com/rss"] },
 ];
