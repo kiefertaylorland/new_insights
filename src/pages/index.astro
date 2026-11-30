@@ -118,8 +118,11 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
 
         for (const t of document.querySelectorAll("#stories time")) t.textContent = age(t.dateTime);
         more.querySelector("button").addEventListener("click", () => {
+          const firstNew = limit;
           limit += PAGE;
           render();
+          // Keep keyboard focus on the page: move it to the first story just revealed.
+          rows.filter((row) => !row.hidden)[firstNew]?.querySelector(".kl-row__title").focus();
         });
         addEventListener("hashchange", () => {
           limit = PAGE;
