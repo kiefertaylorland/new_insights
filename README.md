@@ -19,7 +19,7 @@ Needs Node 24.
 
 1. `scripts/fetch-stories.mjs` reads every feed in `src/data/sources.mjs` and writes `src/data/stories.json` (not committed).
 2. `src/lib/feeds.mjs` cleans each story: plain-text title, `http(s)` links only, tracking parameters removed, duplicates dropped.
-3. `src/pages/index.astro` renders the list. A small inline script adds the category filter, the `more` button and "4h ago" times. Without JavaScript the page shows every story with ISO dates.
+3. `src/pages/index.astro` renders the list. A small inline script adds the search box, the category filter, the `more` button and "4h ago" times. Search matches every word typed against the headline, site, source and category, and works together with the category filter. Without JavaScript the page shows every story with ISO dates.
 4. `.github/workflows/deploy.yml` rebuilds and deploys to GitHub Pages every 30 minutes.
 
 Rules: newest first, stories up to 30 days old, at most 25 per source and 300 in total.
