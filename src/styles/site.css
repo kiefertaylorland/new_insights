@@ -134,3 +134,7 @@ body {
 .footer p {
   margin: 0 0 var(--kl-space-2);
 }
+/* Shown when the last build is more than 4 hours old, i.e. a scheduled build was missed. */
+.stale {
+  color: var(--kl-warning);
+}
