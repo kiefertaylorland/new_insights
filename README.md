@@ -1,6 +1,6 @@
 # New Insights
 
-One page of live headlines on cybersecurity, artificial intelligence and technology. It works like the Hacker News front page: a numbered list of linked stories, newest first, 30 at a time.
+One page of live headlines on AI security, cybersecurity and technology. It works like the Hacker News front page: a numbered list of linked stories, newest first, 30 at a time.
 
 Built with Astro and the [Kiefer Land design system](https://github.com/kiefertaylorland/design-system) in its `hn` theme.
 
@@ -64,3 +64,11 @@ Dark Reading has one site-wide feed; only stories under `/application-security/`
 ## Deploy
 
 Push to a GitHub repo, then set Settings > Pages > Source to "GitHub Actions". The workflow works out the base path itself. GitHub pauses scheduled workflows after 60 days without a commit.
+
+## Custom domain
+
+The site is moving to https://news.kieferland.dev. No code change is needed. On every build the workflow reads the site address and base path from the repo's Pages settings, so after the custom domain is set the build uses `/` in place of `/new_insights/`. With Actions deploys the custom domain is a repository setting (Settings > Pages > Custom domain), not a `CNAME` file.
+
+Run the workflow once straight after setting the domain. Until that build finishes, the live page still points at `/new_insights/` for its styles and icon.
+
+Expected, to be verified at cutover: once the custom domain is set, GitHub Pages redirects https://kiefertaylorland.github.io/new_insights/ to the new address.
