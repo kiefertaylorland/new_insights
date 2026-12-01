@@ -92,7 +92,11 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       </main>
 
       <footer class="footer">
-        <p>updated <time datetime={generatedAt}>{updated}</time></p>
+        <p>
+          updated <time id="updated" datetime={generatedAt}>{updated}</time><span class="stale" id="stale" hidden
+            > · stale</span
+          >
+        </p>
       </footer>
     </div>
 
@@ -179,6 +183,34 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         document.getElementById("filters").hidden = false;
         render();
       })();
+    </script>
+
+    <script>
+      // Keep an open tab current: reload once it has been open 4 hours and the reader is idle.
+      // The category filter lives in the URL hash, so it survives the reload.
+      import { isStale, shouldReload } from "../lib/refresh.mjs";
+
+      const loadedAt = Date.now();
+      const input = document.getElementById("q") as HTMLInputElement;
+      const built = (document.getElementById("updated") as HTMLTimeElement).dateTime;
+
+      // A missed scheduled build shows up as "stale" next to the updated time.
+      document.getElementById("stale")!.hidden = !isStale(built, loadedAt);
+
+      const check = () => {
+        const due = shouldReload({
+          loadedAt,
+          now: Date.now(),
+          visible: document.visibilityState === "visible",
+          searchEmpty: input.value === "",
+          searchFocused: document.activeElement === input,
+        });
+        if (due) location.reload();
+      };
+
+      setInterval(check, 60_000);
+      document.addEventListener("visibilitychange", check);
+      input.addEventListener("blur", check);
     </script>
   </body>
 </html>

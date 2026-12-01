@@ -20,9 +20,16 @@ Needs Node 24.
 1. `scripts/fetch-stories.mjs` reads every feed in `src/data/sources.mjs` and writes `src/data/stories.json` (not committed).
 2. `src/lib/feeds.mjs` cleans each story: plain-text title, `http(s)` links only, tracking parameters removed, duplicates dropped.
 3. `src/pages/index.astro` renders the list. A small inline script adds the search box, the category filter, the `more` button and "4h ago" times. Search matches every word typed against the headline, site, source and category, and works together with the category filter. Without JavaScript the page shows every story with ISO dates.
-4. `.github/workflows/deploy.yml` rebuilds and deploys to GitHub Pages every 30 minutes.
+4. `.github/workflows/deploy.yml` rebuilds and deploys to GitHub Pages every 4 hours (at 23 minutes past).
+5. An open page reloads itself once it has been open 4 hours, but only while the tab is visible and the search box is empty and not focused. The category filter is kept.
 
 Rules: newest first, stories up to 30 days old, at most 25 per source and 300 in total.
+
+GitHub runs scheduled workflows late and can drop them, so a build can be missed. When the last build is more than 4 hours old the footer reads `updated … · stale`. To see which scheduled runs actually happened:
+
+```sh
+gh run list --event schedule --limit 10
+```
 
 A feed that fails is skipped and listed as `ERR` in the fetch log. If fewer than 5 feeds answer, the fetch fails and the last good deploy stays live.
 
