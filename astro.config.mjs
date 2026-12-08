@@ -6,4 +6,6 @@ export default defineConfig({
   base: process.env.PUBLIC_BASE_PATH || "/",
   trailingSlash: "always",
   devToolbar: { enabled: false },
+  // Emit every CSS asset (e.g. the Materia hand cursor) as a file, never an inlined data: URI, so a strict img-src 'self' CSP works.
+  vite: { build: { assetsInlineLimit: 0 } },
 });
