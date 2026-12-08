@@ -2,7 +2,7 @@
 
 One page of live headlines on AI security, cybersecurity and technology. It works like the Hacker News front page: a numbered list of linked stories, newest first, 30 at a time.
 
-Built with Astro and the [Kiefer Land design system](https://github.com/kiefertaylorland/design-system) in its `hn` theme.
+Built with Astro and the [Kiefer Land design system](https://github.com/kiefertaylorland/design-system) in its `materia` theme (FF7-style menu windows, after [materia-ui](https://materia-ui.com)). The pixel fonts in `src/styles/fonts/` are SIL OFL 1.1 (see `OFL.txt`).
 
 ## Run it
 

@@ -1,6 +1,7 @@
 /* New Insights page styles. Tokens and components come from the design system; edit those there. */
 @import "./tokens.css";
 @import "./components.css";
+@import "./materia.css";
 
 :root {
   --kl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -137,4 +138,12 @@ body {
 /* Shown when the last build is more than 4 hours old, i.e. a scheduled build was missed. */
 .stale {
   color: var(--kl-warning);
+}
+
+/* Materia: the nav and the story list are separate menu windows, so give them room to breathe. */
+[data-theme="materia"] .page > header {
+  padding-top: var(--kl-space-3);
+}
+[data-theme="materia"] .kl-nav {
+  margin-bottom: var(--kl-space-3);
 }
