@@ -89,6 +89,8 @@
     #363862 100%
   );
   --kl-materia-shadow-text: 1px 1px 0 #000000;
+  /* Relative to this file. A rule in another stylesheet that uses this variable resolves the url against its own
+     location, so restate it there with an absolute path (see README). */
   --kl-materia-hand: url("./fonts/materia-hand.png");
 }
 
