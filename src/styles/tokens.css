@@ -46,6 +46,24 @@
   --kl-accent: #ff6600;
   --kl-accent-muted: #2b1400;
 }
+/* Materia theme: set <html data-theme="materia">. */
+[data-theme="materia"] {
+  color-scheme: dark;
+  --kl-background: #00000c;
+  --kl-surface: #000080;
+  --kl-surface-raised: #0000b0;
+  --kl-border: #44466c;
+  --kl-border-strong: #989aa8;
+  --kl-foreground: #f0f0f4;
+  --kl-foreground-muted: #c8cadc;
+  --kl-foreground-subtle: #aeb2cc;
+  --kl-accent: #38c8e8;
+  --kl-on-accent: #000020;
+  --kl-accent-muted: #18207a;
+  --kl-danger: #ff8a8a;
+  --kl-warning: #f0e442;
+  --kl-info: #c4ccff;
+}
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
