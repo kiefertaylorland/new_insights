@@ -147,7 +147,3 @@ body {
 [data-theme="materia"] .kl-nav {
   margin-bottom: var(--kl-space-3);
 }
-/* Filtering hides rows, but hidden rows still match `.kl-row + .kl-row`; keep the divider off the first row shown. */
-[data-theme="materia"] .kl-row:not(.kl-row:not([hidden]) ~ .kl-row) {
-  background-image: none;
-}
