@@ -147,3 +147,19 @@ body {
 [data-theme="materia"] .kl-nav {
   margin-bottom: var(--kl-space-3);
 }
+
+/* Materia controls (drawn by materia-controls.js) sit under the nav, right-aligned like the category links. */
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: var(--kl-space-2);
+  margin-bottom: var(--kl-space-3);
+}
+.controls:empty {
+  display: none;
+}
+@media print {
+  .controls {
+    display: none;
+  }
+}

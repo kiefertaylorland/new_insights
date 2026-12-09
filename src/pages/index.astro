@@ -24,6 +24,8 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
+    {/* Materia controls (SFX, Music, window colour), copied verbatim from the design system. */}
+    <script is:inline type="module" src={`${base}materia/materia-controls.js`}></script>
   </head>
   <body class="kl">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -59,6 +61,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
             }
           </ul>
         </nav>
+        <div class="controls" data-kl-controls></div>
       </header>
 
       <main id="main">
