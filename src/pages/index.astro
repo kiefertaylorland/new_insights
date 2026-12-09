@@ -2,6 +2,7 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "../styles/site.css";
+import "../styles/site-nav.css";
 import data from "../data/stories.json";
 import { CATEGORIES } from "../data/sources.mjs";
 
@@ -29,6 +30,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
   </head>
   <body class="kl">
     <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="kl-project-nav" aria-label="Kiefer Land sites"><ul><li><a href="https://kieferland.dev/">Hub</a></li><li><a href="https://consulting.kieferland.dev/">Consulting</a></li><li><a href="https://blog.kieferland.dev/">Writing</a></li><li><a href="https://resume.kieferland.dev/">Resume</a></li><li><a href="https://news.kieferland.dev/" aria-current="true">News</a></li><li><a href="https://japannews.kieferland.dev/">Japan News</a></li><li><a href="https://learn.kieferland.dev/">AI Security Workbench</a></li></ul></nav>
     <div class="page">
       <header>
         <nav class="kl-nav" aria-label="Categories">
