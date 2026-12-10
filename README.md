@@ -19,7 +19,7 @@ Needs Node 24.
 
 1. `scripts/fetch-stories.mjs` reads every feed in `src/data/sources.mjs` and writes `src/data/stories.json` (not committed).
 2. `src/lib/feeds.mjs` cleans each story: plain-text title, `http(s)` links only, tracking parameters removed, duplicates dropped.
-3. `src/pages/index.astro` renders the list. A small inline script adds the search box, the category filter, the `more` button and "4h ago" times. Search matches every word typed against the headline, site, source and category, and works together with the category filter. Without JavaScript the page shows every story with ISO dates.
+3. `src/pages/index.astro` renders the list. A small script adds the search box (press `/` to focus it), the category filter with an `all` option and per-category counts, the `more` button and "4h ago" times. Search matches every word typed against the headline, site and source (not the category; the filters handle that) and works together with the category filter. Words of 3 characters or fewer match only at the start of a word, so `ai` finds "AI agents" but not "email"; the rules live in `src/lib/search.mjs`. Without JavaScript the page shows every story with ISO dates.
 4. `.github/workflows/deploy.yml` rebuilds and deploys to GitHub Pages every 4 hours (at 23 minutes past).
 5. An open page reloads itself once it has been open 4 hours, but only while the tab is visible and the search box is empty and not focused. The category filter is kept.
 

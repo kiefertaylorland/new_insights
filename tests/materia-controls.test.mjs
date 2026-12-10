@@ -18,7 +18,10 @@ test("the page has one empty controls mount, outside the Categories nav", () => 
   const mounts = [...page.matchAll(/<div class="controls" data-kl-controls><\/div>/g)];
   assert.equal(mounts.length, 1);
   assert.equal((page.match(/data-kl-controls/g) ?? []).length, 1);
-  const nav = page.slice(page.indexOf('<nav class="kl-nav"'), page.indexOf("</nav>"));
+  const start = page.indexOf('<nav class="filters" aria-label="Categories">');
+  assert.ok(start > 0, "the Categories nav exists");
+  const nav = page.slice(start, page.indexOf("</nav>", start));
+  assert.ok(nav.includes("data-filter"), "the Categories nav holds the category links");
   assert.ok(!nav.includes("data-kl-controls"));
 });
 
