@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL;
 const { stories, generatedAt } = data;
 const labelOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
 const updated = `${generatedAt.slice(0, 10)} ${generatedAt.slice(11, 16)} UTC`;
+const countOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, stories.filter((s) => s.category === c.id).length]));
 const pad = (n: number) => String(n).padStart(2, "0");
 const title = "New Insights";
 const description = "Live stories on cybersecurity, artificial intelligence and technology.";
@@ -33,13 +34,14 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
     <nav class="kl-project-nav" aria-label="Kiefer Land sites"><ul><li><a href="https://kieferland.dev/">Hub</a></li><li><a href="https://consulting.kieferland.dev/">Consulting</a></li><li><a href="https://blog.kieferland.dev/">Writing</a></li><li><a href="https://resume.kieferland.dev/">Resume</a></li><li><a href="https://news.kieferland.dev/" aria-current="true">News</a></li><li><a href="https://japannews.kieferland.dev/">Japan News</a></li><li><a href="https://learn.kieferland.dev/">AI Security Workbench</a></li></ul></nav>
     <div class="page">
       <header>
-        <nav class="kl-nav" aria-label="Categories">
+        <div class="kl-nav">
           <a class="kl-nav__home" href={base}><span aria-hidden="true">~/</span>new-insights</a>
           {/* Search and filtering need the script below, so both stay hidden until it runs. */}
           <form class="search" id="search" role="search" hidden>
             <label class="visually-hidden" for="q">Search stories</label>
             <div class="kl-control">
-              <span class="kl-control__prompt" aria-hidden="true">/</span>
+              {/* "/" is also the keyboard shortcut that focuses the box. */}
+              <span class="kl-control__prompt" aria-hidden="true" title="Press / to search">/</span>
               <input
                 class="kl-input"
                 id="q"
@@ -48,22 +50,42 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
                 autocomplete="off"
                 spellcheck="false"
                 enterkeyhint="search"
+                aria-keyshortcuts="/"
               />
+              <button class="search__clear" id="clear" type="button" aria-label="Clear search" hidden>
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
           </form>
-          <ul class="kl-nav__links" id="filters" hidden>
-            {
-              CATEGORIES.map((c) => (
-                <li>
-                  <a href={`#${c.id}`} data-filter={c.id} title={c.name}>
-                    {c.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-        <div class="controls" data-kl-controls></div>
+          <nav class="filters" aria-label="Categories">
+            <ul class="kl-nav__links" id="filters" hidden>
+              <li>
+                <a href="#" data-filter="" data-label="" title="All categories">
+                  all <span class="filters__count">{stories.length}</span>
+                </a>
+              </li>
+              {
+                CATEGORIES.map((c) => (
+                  <li>
+                    <a href={`#${c.id}`} data-filter={c.id} data-label={c.label} title={c.name}>
+                      {c.label} <span class="filters__count">{countOf[c.id]}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+        <div class="toolbar">
+          <p class="freshness">
+            updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
+              class="stale"
+              data-stale
+              hidden> · stale</span
+            >
+          </p>
+          <div class="controls" data-kl-controls></div>
+        </div>
       </header>
 
       <main id="main">
@@ -74,12 +96,15 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
               <li class="kl-row" data-cat={s.category}>
                 <span class="kl-row__index">{pad(i + 1)}</span>
                 <div class="story">
-                  <a class="kl-row__title" href={s.url} rel="noopener noreferrer">
-                    {s.title}
-                  </a>{" "}
-                  <span class="story__site">({s.site})</span>
+                  <span class="story__head">
+                    <a class="kl-row__title" href={s.url} rel="noopener noreferrer">
+                      {s.title}
+                    </a>{" "}
+                    <span class="story__site">({s.site})</span>
+                  </span>
+                  {/* The no-break space keeps the dot with the source, so a wrap never strands it. */}
                   <p class="story__sub">
-                    {s.source} | {labelOf[s.category]}
+                    <span class="story__source">{s.source}</span>&nbsp;· {labelOf[s.category]}
                   </p>
                 </div>
                 <time class="kl-row__meta" datetime={s.date} title={s.date}>
@@ -90,104 +115,148 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           }
         </ol>
         <p class="visually-hidden" id="status" role="status"></p>
-        <p class="empty" id="empty" hidden>No stories in this category right now.</p>
+        <div class="empty" id="empty" hidden>
+          <p class="empty__text" id="empty-text">No stories in this category right now.</p>
+          <p class="empty__actions">
+            <button class="kl-btn" id="empty-all" type="button">search all categories</button>
+            <button class="kl-btn" id="empty-clear" type="button">clear search</button>
+          </p>
+        </div>
         <p class="more" id="more" hidden>
           <button class="kl-btn" type="button">more</button>
+          <span class="more__count" id="more-count"></span>
         </p>
       </main>
 
       <footer class="footer">
         <p>
-          updated <time id="updated" datetime={generatedAt}>{updated}</time><span class="stale" id="stale" hidden
+          updated <time id="updated" datetime={generatedAt}>{updated}</time><span class="stale" data-stale hidden
             > · stale</span
           >
         </p>
       </footer>
     </div>
 
-    <script is:inline>
-      (() => {
-        const PAGE = 30;
-        const rows = [...document.querySelectorAll("#stories > .kl-row")];
-        const links = [...document.querySelectorAll("[data-filter]")];
-        const more = document.getElementById("more");
-        const empty = document.getElementById("empty");
-        const known = new Set(links.map((a) => a.dataset.filter));
-        const search = document.getElementById("search");
-        const input = document.getElementById("q");
-        const status = document.getElementById("status");
-        // Searchable text per story: headline, site, source and category.
-        const text = new Map(
-          rows.map((row) => [
-            row,
-            [".kl-row__title", ".story__site", ".story__sub"]
-              .map((sel) => row.querySelector(sel).textContent)
-              .join(" ")
-              .toLowerCase(),
-          ]),
-        );
-        let limit = PAGE;
+    <script>
+      // Search, category filter, the `more` button and "4h ago" times. Matching and messages live in search.mjs.
+      import { countByCategory, emptyText, matches, moreText, parseTerms, searchText, statusText } from "../lib/search.mjs";
 
-        const age = (iso) => {
-          const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
-          if (mins < 60) return `${mins}m ago`;
-          if (mins < 1440) return `${Math.round(mins / 60)}h ago`;
-          const days = Math.round(mins / 1440);
-          return days <= 30 ? `${days}d ago` : iso.slice(0, 10);
-        };
+      const PAGE = 30;
+      const $ = (id: string) => document.getElementById(id)!;
+      const rows = [...document.querySelectorAll<HTMLElement>("#stories > .kl-row")];
+      const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-filter]")];
+      const more = $("more");
+      const moreCount = $("more-count");
+      const empty = $("empty");
+      const emptyTextEl = $("empty-text");
+      const emptyAll = $("empty-all");
+      const emptyClear = $("empty-clear");
+      const search = $("search") as HTMLFormElement;
+      const input = $("q") as HTMLInputElement;
+      const clear = $("clear");
+      const status = $("status");
+      const known = new Set(links.map((a) => a.dataset.filter));
+      const labelOf = new Map(links.map((a) => [a.dataset.filter, a.dataset.label ?? ""]));
+      const text = (row: HTMLElement, sel: string) => row.querySelector(sel)!.textContent ?? "";
+      // Searchable text per story: headline, site and source (not the category; the filters handle that).
+      const stories = rows.map((row) => ({
+        row,
+        category: row.dataset.cat ?? "",
+        text: searchText({
+          title: text(row, ".kl-row__title"),
+          site: text(row, ".story__site"),
+          source: text(row, ".story__source"),
+        }),
+      }));
+      let limit = PAGE;
 
-        const render = () => {
-          const hash = location.hash.slice(1);
-          const filter = known.has(hash) ? hash : "";
-          // Every word typed must appear somewhere in the story.
-          const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-          let shown = 0;
-          for (const row of rows) {
-            const match =
-              (!filter || row.dataset.cat === filter) && terms.every((term) => text.get(row).includes(term));
-            if (match) shown += 1;
-            row.hidden = !match || shown > limit;
-            if (match) row.querySelector(".kl-row__index").textContent = String(shown).padStart(2, "0");
-          }
-          for (const a of links) {
-            if (a.dataset.filter === filter) a.setAttribute("aria-current", "page");
-            else a.removeAttribute("aria-current");
-          }
-          more.hidden = shown <= limit;
-          empty.hidden = shown > 0;
-          empty.textContent = terms.length ? "No stories match your search." : "No stories in this category right now.";
-          status.textContent = terms.length ? `${shown} ${shown === 1 ? "story matches" : "stories match"}` : "";
-        };
+      const age = (iso: string) => {
+        const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+        if (mins < 60) return `${mins}m ago`;
+        if (mins < 1440) return `${Math.round(mins / 60)}h ago`;
+        const days = Math.round(mins / 1440);
+        return days <= 30 ? `${days}d ago` : iso.slice(0, 10);
+      };
 
-        for (const t of document.querySelectorAll("#stories time")) t.textContent = age(t.dateTime);
-        more.querySelector("button").addEventListener("click", () => {
-          const firstNew = limit;
-          limit += PAGE;
-          render();
-          // Keep keyboard focus on the page: move it to the first story just revealed.
-          rows.filter((row) => !row.hidden)[firstNew]?.querySelector(".kl-row__title").focus();
-        });
-        addEventListener("hashchange", () => {
-          limit = PAGE;
-          render();
-          scrollTo(0, 0);
-        });
-        input.addEventListener("input", () => {
-          limit = PAGE;
-          render();
-        });
-        input.addEventListener("keydown", (event) => {
-          if (event.key !== "Escape" || !input.value) return;
-          input.value = "";
-          limit = PAGE;
-          render();
-        });
-        // Results update as you type; Enter must not reload the page.
-        search.addEventListener("submit", (event) => event.preventDefault());
-        search.hidden = false;
-        document.getElementById("filters").hidden = false;
+      const render = (announce = false) => {
+        const hash = location.hash.slice(1);
+        const filter = known.has(hash) ? hash : "";
+        const label = labelOf.get(filter) ?? "";
+        const query = input.value.trim();
+        const terms = parseTerms(query);
+        let shown = 0;
+        for (const s of stories) {
+          const match = (!filter || s.category === filter) && matches(s.text, terms);
+          if (match) shown += 1;
+          s.row.hidden = !match || shown > limit;
+          if (match) s.row.querySelector(".kl-row__index")!.textContent = String(shown).padStart(2, "0");
+        }
+        const counts = countByCategory(stories, terms);
+        for (const a of links) {
+          const id = a.dataset.filter || "all";
+          a.querySelector(".filters__count")!.textContent = String(counts[id] ?? 0);
+          if (a.dataset.filter === filter) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        }
+        more.hidden = shown <= limit;
+        moreCount.textContent = moreText({ visible: Math.min(limit, shown), total: shown });
+        empty.hidden = shown > 0;
+        emptyTextEl.textContent = emptyText({ label, query });
+        emptyAll.hidden = !query || !filter;
+        emptyClear.hidden = !query;
+        clear.hidden = !input.value;
+        if (announce) status.textContent = statusText({ shown, label, query });
+      };
+
+      const reset = () => {
+        limit = PAGE;
+        render(true);
+      };
+      const clearSearch = () => {
+        input.value = "";
+        reset();
+        input.focus();
+      };
+
+      for (const t of document.querySelectorAll<HTMLTimeElement>("#stories time, .freshness__time")) {
+        t.textContent = age(t.dateTime);
+      }
+      more.querySelector("button")!.addEventListener("click", () => {
+        const firstNew = limit;
+        limit += PAGE;
         render();
-      })();
+        // Keep keyboard focus on the page: move it to the first story just revealed.
+        rows.filter((row) => !row.hidden)[firstNew]?.querySelector<HTMLElement>(".kl-row__title")?.focus();
+      });
+      addEventListener("hashchange", () => {
+        reset();
+        scrollTo(0, 0);
+      });
+      input.addEventListener("input", reset);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && input.value) clearSearch();
+      });
+      clear.addEventListener("click", clearSearch);
+      emptyClear.addEventListener("click", clearSearch);
+      // Keep the search, drop the category: an empty hash means all categories.
+      emptyAll.addEventListener("click", () => {
+        location.hash = "";
+        input.focus();
+      });
+      // "/" focuses the search box, unless the reader is already typing somewhere.
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+        const el = document.activeElement as HTMLElement | null;
+        if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+        event.preventDefault();
+        input.focus();
+        input.select();
+      });
+      // Results update as you type; Enter must not reload the page.
+      search.addEventListener("submit", (event) => event.preventDefault());
+      search.hidden = false;
+      $("filters").hidden = false;
+      render();
     </script>
 
     <script>
@@ -199,8 +268,9 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       const input = document.getElementById("q") as HTMLInputElement;
       const built = (document.getElementById("updated") as HTMLTimeElement).dateTime;
 
-      // A missed scheduled build shows up as "stale" next to the updated time.
-      document.getElementById("stale")!.hidden = !isStale(built, loadedAt);
+      // A missed scheduled build shows up as "stale" next to both updated times.
+      const fresh = !isStale(built, loadedAt);
+      for (const el of document.querySelectorAll<HTMLElement>("[data-stale]")) el.hidden = fresh;
 
       const check = () => {
         const due = shouldReload({

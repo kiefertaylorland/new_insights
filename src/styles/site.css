@@ -71,7 +71,7 @@ body {
     margin-bottom: var(--kl-space-2);
   }
 }
-/* The browser's own clear button does not match the theme; Escape clears the box. */
+/* The browser's own clear button does not match the theme and is missing on touch; .search__clear replaces it. */
 .search .kl-input::-webkit-search-cancel-button {
   display: none;
 }
@@ -88,6 +88,42 @@ body {
     font-size: 16px;
   }
 }
+/* Clear button inside the search box: a 44px touch target, shown only while the box has text. */
+.search__clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(-1 * var(--kl-space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kl-foreground-muted);
+  font: 400 20px/1 var(--kl-font-mono);
+  cursor: pointer;
+}
+.search__clear:hover {
+  color: var(--kl-foreground);
+}
+.search__clear:focus-visible {
+  outline: 2px solid var(--kl-accent);
+  outline-offset: -6px;
+}
+
+/* The category list is its own nav landmark inside the header bar; it keeps the links pushed right. */
+.filters {
+  margin-left: auto;
+}
+/* The link is a flex box, so the space before the count is dropped from layout; the margin draws the gap. */
+.filters__count {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--kl-foreground-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Denser than the system default, closer to a Hacker News list; still above the 44px touch target. */
 .kl-row {
   padding-block: var(--kl-space-3);
@@ -108,6 +144,9 @@ body {
   font-size: 12px;
   white-space: nowrap;
 }
+.story__head {
+  display: block;
+}
 .story__sub {
   margin: var(--kl-space-1) 0 0;
   font-size: 12px;
@@ -119,11 +158,27 @@ body {
   margin: 0;
   padding: var(--kl-space-6) var(--kl-space-2);
 }
+.more__count {
+  margin-left: var(--kl-space-4);
+  font-size: 12px;
+  color: var(--kl-foreground-muted);
+}
 .empty {
-  margin: 0;
   padding: var(--kl-space-8) var(--kl-space-2);
   color: var(--kl-foreground-muted);
   border-bottom: 1px solid var(--kl-border);
+}
+.empty__text {
+  margin: 0;
+}
+.empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kl-space-4);
+  margin: var(--kl-space-4) 0 0;
+}
+.empty__actions:not(:has(button:not([hidden]))) {
+  display: none;
 }
 
 .footer {
@@ -148,12 +203,26 @@ body {
   margin-bottom: var(--kl-space-3);
 }
 
-/* Materia controls (drawn by materia-controls.js) sit under the nav, right-aligned like the category links. */
+/* Under the nav: how fresh the stories are on the left, the Materia controls (drawn by materia-controls.js) on the right. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kl-space-2) var(--kl-space-4);
+  padding-inline: var(--kl-space-2);
+  margin-bottom: var(--kl-space-3);
+}
+.freshness {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--kl-foreground-muted);
+}
 .controls {
   display: flex;
   justify-content: flex-end;
-  padding-inline: var(--kl-space-2);
-  margin-bottom: var(--kl-space-3);
+  margin-left: auto;
 }
 .controls:empty {
   display: none;
@@ -161,5 +230,73 @@ body {
 @media print {
   .controls {
     display: none;
+  }
+}
+
+/* Phones: the time leaves its own column and joins the source line, so headlines get the full width.
+   .story steps out of the layout so its head and sub line become grid cells beside the index and time. */
+@media (max-width: 599px) {
+  .page {
+    padding: 0 var(--kl-space-4);
+  }
+  .kl-nav {
+    column-gap: var(--kl-space-4);
+  }
+  /* Room for all four category links on one line at 320px. */
+  .kl-nav__links {
+    gap: 0;
+  }
+  .kl-nav__links a {
+    padding-right: 2px;
+  }
+  .kl-row {
+    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    grid-template-areas:
+      "index head head"
+      ". sub meta";
+    column-gap: var(--kl-space-3);
+    row-gap: 0;
+  }
+  .kl-row__index {
+    grid-area: index;
+  }
+  .story {
+    display: contents;
+  }
+  .story__head {
+    grid-area: head;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .story__sub {
+    grid-area: sub;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kl-row__meta {
+    grid-area: meta;
+    align-self: end;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+/* The Materia hand reaches 14px left of a link, so links need that much space or it covers the previous count.
+   Below 380px there is no room for both the counts and that space on one line, so the counts go;
+   the status message still gives the numbers. */
+@media (min-width: 380px) and (max-width: 599px) {
+  .kl-nav__links {
+    gap: 10px;
+  }
+}
+@media (max-width: 379px) {
+  .filters__count {
+    display: none;
+  }
+  .kl-nav__links {
+    gap: 6px;
+  }
+  .kl-nav__links a {
+    padding-right: var(--kl-space-2);
+    font-size: 13px;
   }
 }
