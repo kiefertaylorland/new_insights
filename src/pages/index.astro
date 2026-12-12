@@ -17,7 +17,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
 ---
 
 <!doctype html>
-<html lang="en" data-theme="materia">
+<html lang="en" data-eva-theme="mono" data-eva-fx="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,8 +26,8 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
-    {/* Materia controls (SFX, Music, window colour), copied verbatim from the design system. */}
-    <script is:inline type="module" src={`${base}materia/materia-controls.js`}></script>
+    <script is:inline type="module" src={`${base}evangelion-controls.js`}></script>
+    <link rel="stylesheet" href={`${base}evangelion.css`} />
   </head>
   <body class="kl">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -77,14 +77,24 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           </nav>
         </div>
         <div class="toolbar">
-          <p class="freshness">
-            updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
+          <p class="freshness eva-instrument" data-feed-status>
+            {stories.length} stories · {new Set(stories.map((story) => story.source)).size} sources · Updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
               class="stale"
-              data-stale
+              data-stale role="status"
               hidden> · stale</span
             >
           </p>
-          <div class="controls" data-kl-controls></div>
+          <div class="controls"><form class="eva-preferences" aria-label="Appearance settings">
+  <label>
+    Theme
+    <select data-eva-theme-control name="theme">
+      <option value="original">Original</option>
+      <option value="modern">Modern</option>
+      <option value="mono" selected>Mono</option>
+    </select>
+  </label>
+  <label><input type="checkbox" name="fx" data-eva-fx-control> FX</label>
+</form></div>
         </div>
       </header>
 
@@ -271,6 +281,11 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       // A missed scheduled build shows up as "stale" next to both updated times.
       const fresh = !isStale(built, loadedAt);
       for (const el of document.querySelectorAll<HTMLElement>("[data-stale]")) el.hidden = fresh;
+      const panel = document.querySelector<HTMLElement>("[data-feed-status]");
+      if (panel) {
+        panel.dataset.tone = fresh ? "ok" : "warn";
+        panel.toggleAttribute("data-eva-signal", !fresh);
+      }
 
       const check = () => {
         const due = shouldReload({
