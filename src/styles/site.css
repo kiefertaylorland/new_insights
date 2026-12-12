@@ -182,7 +182,7 @@ body {
 }
 
 .footer {
-  padding: var(--kl-space-8) var(--kl-space-2) var(--kl-space-16);
+  padding: var(--kl-space-8) 0 var(--kl-space-16);
   font-size: 12px;
   line-height: 16px;
   color: var(--kl-foreground-muted);
@@ -302,3 +302,10 @@ body {
 }
 
 :root[data-eva-theme] .stale { color: var(--eva-alert); font-weight: 700; }
+
+@media screen {
+  .page .toolbar { margin-block: 1rem; padding-inline: 0; }
+  .page .filters { max-width: 100%; }
+  .page .kl-nav__links { flex-wrap: wrap; }
+  .page .kl-row__title { font-size: var(--site-body); line-height: 1.5; }
+}
