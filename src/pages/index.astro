@@ -74,15 +74,6 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
               }
             </ul>
           </nav>
-        </div>
-        <div class="toolbar">
-          <p class="freshness eva-instrument" data-feed-status>
-            {stories.length} stories · {new Set(stories.map((story) => story.source)).size} sources · Updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
-              class="stale"
-              data-stale role="status"
-              hidden> · stale</span
-            >
-          </p>
           <div class="controls"><form class="eva-preferences" aria-label="Appearance settings">
   <label>
     Theme
@@ -94,6 +85,15 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
   </label>
   <label><input type="checkbox" name="fx" data-eva-fx-control checked> FX</label>
 </form></div>
+        </div>
+        <div class="toolbar">
+          <p class="freshness eva-instrument" data-feed-status>
+            {stories.length} stories · {new Set(stories.map((story) => story.source)).size} sources · Updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
+              class="stale"
+              data-stale role="status"
+              hidden> · stale</span
+            >
+          </p>
         </div>
       </header>
 
