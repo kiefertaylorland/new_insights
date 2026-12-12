@@ -300,3 +300,5 @@ body {
     font-size: 13px;
   }
 }
+
+:root[data-eva-theme] .stale { color: var(--eva-alert); font-weight: 700; }
