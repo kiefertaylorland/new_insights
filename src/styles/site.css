@@ -142,7 +142,7 @@ body {
 .story__site {
   color: var(--kl-foreground-subtle);
   font-size: 12px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .story__head {
   display: block;
