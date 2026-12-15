@@ -17,7 +17,8 @@ test("the page loads evangelion-controls.js as its only external script, under t
 test("the page has one labeled controls group, outside the Categories nav", () => {
   const mounts = [...page.matchAll(/<div class="controls"><form class="eva-preferences" aria-label="Appearance settings">/g)];
   assert.equal(mounts.length, 1);
-  assert.equal((page.match(/data-eva-theme-control/g) ?? []).length, 1);
+  assert.doesNotMatch(page, /data-eva-theme-control/);
+  assert.equal((page.match(/data-eva-fx-control/g) ?? []).length, 1);
   const start = page.indexOf('<nav class="filters" aria-label="Categories">');
   assert.ok(start > 0, "the Categories nav exists");
   const nav = page.slice(start, page.indexOf("</nav>", start));

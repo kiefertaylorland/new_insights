@@ -1,7 +1,7 @@
 /* New Insights page styles. Tokens and components come from the design system; edit those there. */
 @import "./tokens.css";
 @import "./components.css";
-@import "./materia.css";
+
 
 :root {
   --kl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -203,7 +203,7 @@ body {
   margin-bottom: var(--kl-space-3);
 }
 
-/* Under the nav: how fresh the stories are on the left, the Materia controls (drawn by materia-controls.js) on the right. */
+/* Under the nav: how fresh the stories are on the left, the FX control on the right. */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -308,4 +308,20 @@ body {
   .page .filters { max-width: 100%; }
   .page .kl-nav__links { flex-wrap: wrap; }
   .page .kl-row__title { font-size: var(--site-body); line-height: 1.5; }
+}
+
+/* Original screen composition. */
+@media screen {
+  .page .feed-title { margin: 1rem 0 1.5rem; max-width: 24ch; }
+  .page .toolbar { padding-block: 1rem; }
+  .page .freshness { width: 100%; border-color: var(--eva-rule); border-left-color: var(--eva-ok); }
+  .page .freshness:has(.stale:not([hidden])) { border-left-color: var(--eva-alert); }
+  .page .filters a { padding: .5rem .75rem; border: 1px solid var(--eva-rule); }
+  .page .filters a[aria-current] .filters__count { color: inherit; }
+  .page .filters a[aria-current] { background: var(--eva-accent); color: var(--eva-bg); }
+  .page #stories .kl-row { padding: 1rem .75rem; border-color: var(--eva-rule); }
+  .page #stories .kl-row__title { color: var(--eva-ink); font: 600 1.125rem/1.35 var(--site-sans); }
+  .page #stories .kl-row__title:visited { color: var(--eva-muted); }
+  .page #stories .story__source { color: var(--eva-accent); }
+  .page .search { min-width: 0; }
 }

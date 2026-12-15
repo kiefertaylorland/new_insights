@@ -75,14 +75,6 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
             </ul>
           </nav>
           <div class="controls"><form class="eva-preferences" aria-label="Appearance settings">
-  <label>
-    Theme
-    <select data-eva-theme-control name="theme">
-      <option value="original" selected>Original</option>
-      <option value="modern">Modern</option>
-      <option value="mono">Mono</option>
-    </select>
-  </label>
   <label><input type="checkbox" name="fx" data-eva-fx-control checked> FX</label>
 </form></div>
         </div>
@@ -98,7 +90,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       </header>
 
       <main id="main">
-        <h1 class="visually-hidden">{title}: newest stories</h1>
+        <h1 class="feed-title">{title}: newest stories</h1>
         <ol class="kl-rows" id="stories">
           {
             stories.map((s, i) => (
