@@ -14,11 +14,12 @@ test("the page loads evangelion-controls.js as its only external script, under t
   );
 });
 
-test("the page has one labeled controls group, outside the Categories nav", () => {
+test("the page has no appearance controls and keeps Categories nav", () => {
   const mounts = [...page.matchAll(/<div class="controls"><form class="eva-preferences" aria-label="Appearance settings">/g)];
-  assert.equal(mounts.length, 1);
+  assert.equal(mounts.length, 0);
   assert.doesNotMatch(page, /data-eva-theme-control/);
-  assert.equal((page.match(/data-eva-fx-control/g) ?? []).length, 1);
+  assert.doesNotMatch(page, /data-eva-fx-control|Appearance settings/);
+  assert.match(page, /data-eva-fx="off"/);
   const start = page.indexOf('<nav class="filters" aria-label="Categories">');
   assert.ok(start > 0, "the Categories nav exists");
   const nav = page.slice(start, page.indexOf("</nav>", start));
@@ -28,6 +29,6 @@ test("the page has one labeled controls group, outside the Categories nav", () =
 
 test("the module exists in public/ and is the design-system file (no edits)", () => {
   const js = read("public/evangelion-controls.js");
-  assert.match(js, /kl-evangelion/);
-  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /root.dataset.evaFx = "off"/);
+  assert.doesNotMatch(js, /localStorage|data-eva-fx-control/);
 });
