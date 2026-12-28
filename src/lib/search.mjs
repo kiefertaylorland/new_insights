@@ -55,7 +55,7 @@ export function emptyText({ label, query }) {
   return "No stories in this category right now.";
 }
 
-/** The count under the `more` button. */
+/** The count beside the show-more button. */
 export function moreText({ visible, total }) {
   return `Showing ${visible} of ${total}`;
 }

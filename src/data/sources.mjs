@@ -10,9 +10,9 @@
 //   include   optional RegExp; only stories whose link matches are kept
 
 export const CATEGORIES = [
-  { id: "cyber", label: "cyber", name: "Cybersecurity" },
-  { id: "ai", label: "ai", name: "Artificial Intelligence" },
-  { id: "tech", label: "tech", name: "Technology" },
+  { id: "cyber", label: "Cyber", name: "Cybersecurity" },
+  { id: "ai", label: "AI", name: "Artificial Intelligence" },
+  { id: "tech", label: "Tech", name: "Technology" },
 ];
 
 export const SOURCES = [

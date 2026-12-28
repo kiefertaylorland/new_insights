@@ -11,7 +11,6 @@ const { stories, generatedAt } = data;
 const labelOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
 const updated = `${generatedAt.slice(0, 10)} ${generatedAt.slice(11, 16)} UTC`;
 const countOf = Object.fromEntries(CATEGORIES.map((c) => [c.id, stories.filter((s) => s.category === c.id).length]));
-const pad = (n: number) => String(n).padStart(2, "0");
 const title = "New Insights";
 const description = "Live stories on cybersecurity, artificial intelligence and technology.";
 ---
@@ -34,7 +33,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
     <div class="page">
       <header>
         <div class="kl-nav">
-          <a class="kl-nav__home" href={base}><span aria-hidden="true">~/</span>new-insights</a>
+          <a class="kl-nav__home" href={base}>{title}</a>
           {/* Search and filtering need the script below, so both stay hidden until it runs. */}
           <form class="search" id="search" role="search" hidden>
             <label class="visually-hidden" for="q">Search stories</label>
@@ -45,7 +44,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
                 class="kl-input"
                 id="q"
                 type="search"
-                placeholder="search"
+                placeholder="Search stories"
                 autocomplete="off"
                 spellcheck="false"
                 enterkeyhint="search"
@@ -60,7 +59,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
             <ul class="kl-nav__links" id="filters" hidden>
               <li>
                 <a href="#" data-filter="" data-label="" title="All categories">
-                  all <span class="filters__count">{stories.length}</span>
+                  All <span class="filters__count">{stories.length}</span>
                 </a>
               </li>
               {
@@ -77,23 +76,20 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
 
         </div>
         <div class="toolbar">
-          <p class="freshness eva-instrument" data-feed-status>
-            {stories.length} stories · {new Set(stories.map((story) => story.source)).size} sources · Updated <time class="freshness__time" datetime={generatedAt} title={updated}>{updated}</time><span
-              class="stale"
-              data-stale role="status"
-              hidden> · stale</span
-            >
+          <p class="freshness" id="freshness">
+            <span>Updated <time class="freshness__time" id="updated" datetime={generatedAt} title={updated}>{updated}</time></span>
+            <span class="stale" id="stale" role="status" hidden>Newer stories are delayed</span>
           </p>
         </div>
       </header>
 
       <main id="main">
-        <h1 class="feed-title">{title}: newest stories</h1>
+        <h1 class="feed-title">Newest stories</h1>
         <ol class="kl-rows" id="stories">
           {
             stories.map((s, i) => (
               <li class="kl-row" data-cat={s.category}>
-                <span class="kl-row__index">{pad(i + 1)}</span>
+                <span class="kl-row__index">{i + 1}</span>
                 <div class="story">
                   <span class="story__head">
                     <a class="kl-row__title" href={s.url} rel="noopener noreferrer">
@@ -101,9 +97,9 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
                     </a>{" "}
                     <span class="story__site">({s.site})</span>
                   </span>
-                  {/* The no-break space keeps the dot with the source, so a wrap never strands it. */}
                   <p class="story__sub">
-                    <span class="story__source">{s.source}</span>&nbsp;· {labelOf[s.category]}
+                    <span class="story__source">{s.source}</span>
+                    <span>{labelOf[s.category]}</span>
                   </p>
                 </div>
                 <time class="kl-row__meta" datetime={s.date} title={s.date}>
@@ -117,28 +113,23 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         <div class="empty" id="empty" hidden>
           <p class="empty__text" id="empty-text">No stories in this category right now.</p>
           <p class="empty__actions">
-            <button class="kl-btn" id="empty-all" type="button">search all categories</button>
-            <button class="kl-btn" id="empty-clear" type="button">clear search</button>
+            <button class="kl-btn" id="empty-all" type="button">Search all categories</button>
+            <button class="kl-btn" id="empty-clear" type="button">Clear search</button>
           </p>
         </div>
         <p class="more" id="more" hidden>
-          <button class="kl-btn" type="button">more</button>
+          <button class="kl-btn" type="button">Show more stories</button>
           <span class="more__count" id="more-count"></span>
         </p>
       </main>
 
       <footer class="footer">
-        <p>
-          updated <time id="updated" datetime={generatedAt}>{updated}</time><span class="stale" data-stale hidden
-            > · stale</span
-          >
-        </p>
       <nav class="kl-project-nav" aria-label="Kiefer Land sites"><ul><li><a href="https://kieferland.dev/">Hub</a></li><li><a href="https://consulting.kieferland.dev/">Consulting</a></li><li><a href="https://blog.kieferland.dev/">Writing</a></li><li><a href="https://resume.kieferland.dev/">Resume</a></li><li><a href="https://news.kieferland.dev/" aria-current="true">News</a></li><li><a href="https://japannews.kieferland.dev/">Japan News</a></li><li><a href="https://learn.kieferland.dev/">AI Security Workbench</a></li></ul></nav>
 </footer>
     </div>
 
     <script>
-      // Search, category filter, the `more` button and "4h ago" times. Matching and messages live in search.mjs.
+      // Search, category filter, the show-more button and "4h ago" times. Matching and messages live in search.mjs.
       import { countByCategory, emptyText, matches, moreText, parseTerms, searchText, statusText } from "../lib/search.mjs";
 
       const PAGE = 30;
@@ -189,7 +180,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
           const match = (!filter || s.category === filter) && matches(s.text, terms);
           if (match) shown += 1;
           s.row.hidden = !match || shown > limit;
-          if (match) s.row.querySelector(".kl-row__index")!.textContent = String(shown).padStart(2, "0");
+          if (match) s.row.querySelector(".kl-row__index")!.textContent = String(shown);
         }
         const counts = countByCategory(stories, terms);
         for (const a of links) {
@@ -212,9 +203,18 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         limit = PAGE;
         render(true);
       };
+      // The search lives in ?q= and the category in the hash, so a view can be shared or refreshed.
+      const onSearch = () => {
+        const url = new URL(location.href);
+        const query = input.value.trim();
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        history.replaceState(history.state, "", url);
+        reset();
+      };
       const clearSearch = () => {
         input.value = "";
-        reset();
+        onSearch();
         input.focus();
       };
 
@@ -232,7 +232,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
         reset();
         scrollTo(0, 0);
       });
-      input.addEventListener("input", reset);
+      input.addEventListener("input", onSearch);
       input.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && input.value) clearSearch();
       });
@@ -254,6 +254,7 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       });
       // Results update as you type; Enter must not reload the page.
       search.addEventListener("submit", (event) => event.preventDefault());
+      input.value = new URLSearchParams(location.search).get("q") ?? "";
       search.hidden = false;
       $("filters").hidden = false;
       render();
@@ -268,13 +269,12 @@ const description = "Live stories on cybersecurity, artificial intelligence and 
       const input = document.getElementById("q") as HTMLInputElement;
       const built = (document.getElementById("updated") as HTMLTimeElement).dateTime;
 
-      // A missed scheduled build shows up as "stale" next to both updated times.
-      const fresh = !isStale(built, loadedAt);
-      for (const el of document.querySelectorAll<HTMLElement>("[data-stale]")) el.hidden = fresh;
-      const panel = document.querySelector<HTMLElement>("[data-feed-status]");
-      if (panel) {
-        panel.dataset.tone = fresh ? "ok" : "warn";
-        panel.toggleAttribute("data-eva-signal", !fresh);
+      // Only a missed scheduled build gets the status panel; a fresh feed is a plain line.
+      if (isStale(built, loadedAt)) {
+        document.getElementById("stale")!.hidden = false;
+        const panel = document.getElementById("freshness")!;
+        panel.classList.add("eva-instrument");
+        panel.dataset.tone = "warn";
       }
 
       const check = () => {
